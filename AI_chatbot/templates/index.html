@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GATE Chatbot</title>
+    <link rel="stylesheet" href="./static/style.css">
+</head>
+
+<style>
+    :root {
+        --bg-light: #eef2f3;
+        --text-light: #000;
+        --bg-dark: #121212;
+        --text-dark: #fff;
+        --box-light: #ffffff;
+        --box-dark: #1e1e1e;
+    }
+
+    * { transition: 0.3s ease; }
+
+    body {
+        background: var(--bg-light);
+        font-family: Arial;
+        color: var(--text-light);
+        margin: 0;
+        padding: 0;
+    }
+
+    body.dark-mode {
+        background: var(--bg-dark);
+        color: var(--text-dark);
+    }
+
+    .container {
+        width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        background: var(--box-light);
+        border-radius: 10px;
+        box-shadow: 0 0 10px #888;
+    }
+
+    body.dark-mode .container {
+        background: var(--box-dark);
+        box-shadow: 0 0 10px #000;
+    }
+
+    #chatbox {
+        height: 350px;
+        overflow-y: scroll;
+        border: 1px solid #ddd;
+        padding: 10px;
+        background: #fafafa;
+    }
+
+    body.dark-mode #chatbox {
+        background: #2a2a2a;
+        border-color: #444;
+    }
+
+    .user { color: #007bff; margin: 5px; }
+    .bot  { color: #00c851; margin: 5px; }
+
+    .input-area {
+        display: flex;
+        margin-top: 10px;
+    }
+
+    input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #bbb;
+    }
+
+    body.dark-mode input {
+        background: #333;
+        color: white;
+        border-color: #555;
+    }
+
+    button {
+        padding: 10px 15px;
+        background: black;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    body.dark-mode button {
+        background: #444;
+    }
+
+    #themeToggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: #000;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    body.dark-mode #themeToggle {
+        background: #fff;
+        color: #000;
+    }
+
+    #typingAnimation {
+        opacity: 0.7;
+        font-style: italic;
+    }
+</style>
+
+<body>
+
+<button id="themeToggle">🌙</button>
+
+<div class="container">
+    <h2>Master Sunil GATE Chatbot</h2>
+
+    <div id="chatbox"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ask your GATE question...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+
+<script>
+document.getElementById("userInput").addEventListener("keypress", function (e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+<script>
+// Load saved theme
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    document.getElementById("themeToggle").textContent = "☀️";
+}
+
+// Toggle theme
+document.getElementById("themeToggle").addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    let isDark = document.body.classList.contains("dark-mode");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    document.getElementById("themeToggle").textContent = isDark ? "☀️" : "🌙";
+});
+</script>
+
+</body>
+</html>
